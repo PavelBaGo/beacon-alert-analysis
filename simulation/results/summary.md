@@ -52,9 +52,9 @@ Share of traces per worst level reached (all durations pooled), and detection at
 | mev_relay_outage | 0.01 | 27 | 0.00 | 0.00 | 0.00 | 0.96 | 0.04 | 0.00 |  | 0.00 |  |
 | mev_relay_outage | 0.02 | 27 | 0.00 | 0.00 | 0.00 | 0.96 | 0.04 | 0.00 |  | 0.00 |  |
 | mev_relay_outage | 0.05 | 27 | 0.00 | 0.00 | 0.00 | 0.96 | 0.04 | 0.00 |  | 0.00 |  |
-| staking_operator_outage | 0.02 (node operator) | 27 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 |  | 0.00 |  |
+| staking_operator_outage | 0.01 (Lido operator) | 27 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 |  | 0.00 |  |
 | staking_operator_outage | 0.05 | 27 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 |  | 0.04 | 704.00 |
-| staking_operator_outage | 0.1 (large custodian) | 27 | 0.00 | 0.00 | 0.56 | 0.44 | 0.00 | 0.56 | 332.80 | 0.56 | 76.80 |
+| staking_operator_outage | 0.1 (Bitmine) | 27 | 0.00 | 0.00 | 0.56 | 0.44 | 0.00 | 0.56 | 332.80 | 0.56 | 76.80 |
 | cloud_outage | 0.1 (OVH) | 27 | 0.00 | 0.00 | 0.56 | 0.44 | 0.00 | 0.56 | 377.60 | 0.56 | 76.80 |
 | cloud_outage | 0.125 | 27 | 0.00 | 0.00 | 0.67 | 0.33 | 0.00 | 0.67 | 348.80 | 0.67 | 51.20 |
 | cloud_outage | 0.15 (AWS) | 27 | 0.00 | 0.00 | 0.67 | 0.33 | 0.00 | 0.67 | 288.00 | 0.67 | 38.40 |
@@ -89,9 +89,9 @@ Worst level reached (median over repetitions) per duration in epochs (1 epoch = 
 | mev_relay_outage | 0.01 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |  |
 | mev_relay_outage | 0.02 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |  |
 | mev_relay_outage | 0.05 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |  |
-| staking_operator_outage | 0.02 (node operator) | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |  |
+| staking_operator_outage | 0.01 (Lido operator) | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |  |
 | staking_operator_outage | 0.05 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |  |
-| staking_operator_outage | 0.1 (large custodian) | 3 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 |  |
+| staking_operator_outage | 0.1 (Bitmine) | 3 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 |  |
 | cloud_outage | 0.1 (OVH) | 3 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 |  |
 | cloud_outage | 0.125 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 2 |  |
 | cloud_outage | 0.15 (AWS) | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 2 |  |
@@ -104,7 +104,7 @@ Worst level reached (median over repetitions) per duration in epochs (1 epoch = 
 | ground truth | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
 | none | 0 | 0 | 3580 | 2846 |
-| minor | 0 | 0 | 269 | 137 |
+| minor | 0 | 0 | 266 | 140 |
 | moderate | 0 | 565 | 555 | 47 |
 | major | 4 | 255 | 37 | 10 |
 | critical | 450 | 0 | 0 | 0 |
@@ -114,7 +114,7 @@ Safety only:
 | ground truth | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
 | none | 0 | 0 | 2070 | 4356 |
-| minor | 0 | 0 | 183 | 223 |
+| minor | 0 | 0 | 176 | 230 |
 | moderate | 0 | 377 | 596 | 194 |
 | major | 4 | 120 | 82 | 100 |
 | critical | 449 | 0 | 1 | 0 |
@@ -124,7 +124,7 @@ Liveness only:
 | ground truth | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
 | none | 0 | 0 | 2956 | 3470 |
-| minor | 0 | 0 | 201 | 205 |
+| minor | 0 | 0 | 198 | 208 |
 | moderate | 0 | 503 | 527 | 137 |
 | major | 0 | 254 | 40 | 12 |
 | critical | 208 | 228 | 14 | 0 |
@@ -143,7 +143,7 @@ Liveness only:
 | tier in ['critical'] | level <= 1 | 450 | 4 | 0 | 8301 | 0.991 | 1.000 | 0.000 |
 | tier in ['major', 'critical'] | level <= 2 | 709 | 565 | 47 | 7434 | 0.557 | 0.938 | 0.000 |
 | tier in ['moderate', 'major', 'critical'] | level <= 2 | 1274 | 0 | 649 | 6832 | 1.000 | 0.663 | 0.000 |
-| tier in ['minor', 'moderate', 'major', 'critical'] | level <= 3 | 2135 | 3580 | 194 | 2846 | 0.374 | 0.917 | 0.557 |
+| tier in ['minor', 'moderate', 'major', 'critical'] | level <= 3 | 2132 | 3580 | 197 | 2846 | 0.373 | 0.915 | 0.557 |
 
 ## Detection rate per ground-truth tier (per trace, online detectors)
 

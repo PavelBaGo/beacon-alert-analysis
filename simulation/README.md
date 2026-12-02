@@ -31,7 +31,7 @@ The design avoids any circularity with the thresholds of the system:
    | `minor_client_consensus_bug` / `minor_client_crash` (moderate) | wrong fork / crash | 5 % (Lodestar) to 10 % (Nimbus) |
    | `el_client_consensus_bug` / `el_client_crash` | wrong fork / crash of the attached beacon nodes | 20 % (Nethermind) to 60 % (Geth) |
    | `mev_relay_outage` (benign: proposers fall back to local blocks) | a few missed proposals | 1 % to 5 % of slots |
-   | `staking_operator_outage` | offline | 2 % (node operator) to 10 % (large custodian), approximate |
+   | `staking_operator_outage` | offline | 1 % (Lido operator) to 10 % (Bitmine) |
    | `cloud_outage` | offline | 10 % (OVH) to 15 % (AWS) |
    | `cloud_ban` (provider bans blockchain activity) | offline until the end of the trace | 10 % to 15 % |
 

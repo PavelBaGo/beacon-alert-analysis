@@ -10,8 +10,7 @@ providers (approximate, late 2026, about 750,000 active validators):
                                    Lodestar ~5 %, Nimbus ~10 % (minor)
     Execution-layer clients        Geth ~60 %, Nethermind ~20 %
     Cloud providers                OVH ~10 %, AWS ~15 %
-    Staking operators              a single node operator ~2 %, a large custodian ~10 %
-                                   (approximate)
+    Staking operators              a Lido node operator ~1 %, Bitmine ~10 %
 
 A client bug can show up in two ways, and both are simulated:
   * crash: the client's nodes stop, so its validators neither attest nor propose
@@ -79,8 +78,8 @@ CATALOG = [
              description="An EL client crashes; the attached beacon nodes cannot attest or propose."),
     Scenario("mev_relay_outage", "proposer_outage", (0.01, 0.02, 0.05),
              description="Relays fail; proposers fall back to local blocks, a few proposals are missed."),
-    Scenario("staking_operator_outage", "validators_offline", (0.02, 0.05, 0.10),
-             {0.02: "node operator", 0.10: "large custodian"},
+    Scenario("staking_operator_outage", "validators_offline", (0.01, 0.05, 0.10),
+             {0.01: "Lido operator", 0.10: "Bitmine"},
              description="All validators of one staking operator go offline."),
     Scenario("cloud_outage", "validators_offline", (0.10, 0.125, 0.15),
              {0.10: "OVH", 0.15: "AWS"},

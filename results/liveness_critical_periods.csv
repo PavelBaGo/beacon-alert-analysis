@@ -1,0 +1,4 @@
+label,epoch,date,start_time,epoch_count,liveness_score,head_correctness,head_min,head_cv,total_missed_slots,missed_slots_max,average_missed_slots,liveness_level,liveness_trigger,liveness_type
+period1,338259-338370,2025-01-13,00:03:35,112,1,97.152,85.325,2.708909353641876,27,3,0.24,3,head_min,1.0
+period2,339379-339490,2025-01-18,00:03:35,112,1,97.435,90.306,2.4501370499359543,27,2,0.24,4,,
+period3,343971-344082,2025-02-07,06:14:47,112,1,96.997,78.031,2.973827752516055,23,3,0.21,3,head_min,1.0

@@ -1,0 +1,2 @@
+label,epoch,date,start_time,epoch_count,safety_score,source_correctness,target_correctness,source_min,target_min,source_cv,target_cv,safety_level,safety_trigger
+period1,343971-344082,2025-02-07,06:14:47,112,2,99.14500000000001,99.111,91.7,93.262,0.8630268871520438,0.7851431094641367,3,"source_min, target_min"

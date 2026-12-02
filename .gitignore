@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+.env
+# Full GotEth exports are not part of the repository
+raw_data/
+data/full*.csv

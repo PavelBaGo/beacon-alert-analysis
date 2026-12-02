@@ -146,3 +146,7 @@ The functions of `beacon_alert/` contain the code used for the paper, without an
 30-day dataset, the package was checked against the original analysis code: all per-epoch values, window metrics,
 critical periods and alert levels are identical. The 60 windows are also identical to the corresponding windows of
 the analysis on the full dataset. Library versions are pinned in `requirements.txt`.
+
+## License
+
+The code and data of this repository are released under the [MIT License](LICENSE).

@@ -6,7 +6,7 @@ level, from 1 (most severe) to 4 (normal). The rules are evaluated in order, so
 every window receives exactly one level.
 
 Safety levels (lowest_min = min(source_min, target_min))
-    Level 1   lowest_min < 66 %                         (two-thirds supermajority, Casper FFG)
+    Level 1   lowest_min < 2/3 (66.67 %)                (two-thirds supermajority, Casper FFG)
     Level 4   lowest_min > 95 %
     Level 2   source_cv > 3 % or target_cv > 3 %
     Level 3   otherwise
@@ -22,7 +22,7 @@ columns). For liveness critical periods, a type is also given:
 4 = Level 1, 3 = Level 2 with AMS > 2, 2 = other Level 2, 1 = Level 3.
 
 How the thresholds are derived (see `threshold_diagnostics`)
-    66 % and 50 %   protocol bounds (not derived from the data);
+    2/3 and 50 %    protocol bounds (not derived from the data);
     95 % and 88 %   1st percentile of the per-epoch source/target and head correctness;
     3 % (CV)        CV of a 112-epoch window where a single epoch drops to 2/3
                     while the others stay at the median correctness;
@@ -39,15 +39,17 @@ results of the paper (formerly `safety_defcon_level` and `defcon_liveness_functi
 import numpy as np
 import pandas as pd
 
-# Thresholds used in the paper.
-SAFETY_THRESHOLDS = dict(l1_bound=66.0, min_bound=95.0, cv_bound=3.0)
+# Thresholds used in the paper. The safety Level 1 bound is exactly two-thirds
+# (Casper FFG justification requires at least 2/3 of the stake).
+L1_SAFETY = 100 * 2 / 3
+SAFETY_THRESHOLDS = dict(l1_bound=L1_SAFETY, min_bound=95.0, cv_bound=3.0)
 LIVENESS_THRESHOLDS = dict(l1_bound=50.0, min_bound=88.0, cv_bound=4.5, ams_high=2.0, ams_low=0.8)
 
 # Number of epochs in a half-day window.
 GRANULARITY = 112
 
 
-def safety_alert_level(df_grouped, l1_bound=66.0, min_bound=95.0, cv_bound=3.0):
+def safety_alert_level(df_grouped, l1_bound=L1_SAFETY, min_bound=95.0, cv_bound=3.0):
     """
     Safety Beacon Alert levels (rules evaluated in order, exhaustive and exclusive):
       1: source_min or target_min < l1_bound

@@ -1,0 +1,4 @@
+# Same libraries as the analysis repository (beacon-alert-analysis).
+numpy
+pandas
+matplotlib

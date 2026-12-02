@@ -26,6 +26,7 @@ scripts/
     prepare_dataset.py     builds data/ from the full GotEth exports
     run_analysis.py        runs everything and writes results/
 results/                   output of run_analysis.py on data/
+simulation/                evaluation on synthetic traces with a known ground truth (see below)
 ```
 
 ## Quick start
@@ -102,15 +103,15 @@ on the dataset: on the 30-day dataset, the critical periods are the worst window
 
 | Level | Safety (lowest_min = min of source_min and target_min) | Liveness |
 |---|---|---|
-| 1 – Maximum | lowest_min < 66 % | head_min < 50 % |
-| 2 – Strong | lowest_min ≥ 66 %, not Level 4, and source CV or target CV > 3 % | head CV > 4.5 % or AMS > 2 |
+| 1 – Maximum | lowest_min < 2/3 (66.67 %) | head_min < 50 % |
+| 2 – Strong | lowest_min ≥ 2/3, not Level 4, and source CV or target CV > 3 % | head CV > 4.5 % or AMS > 2 |
 | 3 – Moderate | otherwise | otherwise |
 | 4 – No alert | lowest_min > 95 % | head_min > 88 % and AMS ≤ 0.8 |
 
 For safety, Level 4 is tested before Level 2. For liveness, Level 2 is tested before Level 4. Each alert is reported
 with the metric(s) that triggered it.
 
-**Thresholds.** 66 % and 50 % are protocol bounds: the two-thirds supermajority required by Casper FFG for
+**Thresholds.** 2/3 (66.67 %) and 50 % are protocol bounds: the two-thirds supermajority required by Casper FFG for
 justification and finalization, and the majority required by LMD-GHOST for head agreement. The other thresholds were
 derived on the full dataset (`alert_levels.threshold_diagnostics` recomputes them on any dataset):
 
@@ -139,6 +140,20 @@ On the full dataset (3,074 half-day windows), the analysis gives:
 | 2 | 16 | 28 |
 | 3 | 1,170 | 1,298 |
 | 4 | 1,886 | 1,746 |
+
+## Simulation
+
+`simulation/` evaluates the Beacon Alert System on synthetic traces whose ground truth is known by construction:
+realistic disruptions (consensus- and execution-layer client bugs and crashes, cloud-provider outages, staking-operator
+outages, MEV-relay outages) are injected into real background epochs resampled from `data/`, the ground truth is
+computed from the protocol outcome (justification, head majority), and the traces are classified by the
+`beacon_alert` package. See `simulation/README.md`.
+
+```bash
+cd simulation
+python tests/test_simulator.py          # consistency checks
+python scripts/run_simulations.py       # about 30 s, results in simulation/results/
+```
 
 ## Reproducibility
 

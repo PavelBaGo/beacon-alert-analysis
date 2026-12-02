@@ -994,7 +994,7 @@ def plot_safety_scatter(df_grouped, metric='min', show_thresholds=True, save_pat
 
     if show_thresholds:
         if metric == 'min':
-            for v in [66, 95]:
+            for v in [100 * 2 / 3, 95]:
                 plt.axvline(v, color='grey', linestyle=':', linewidth=1)
                 plt.axhline(v, color='grey', linestyle=':', linewidth=1)
         else:

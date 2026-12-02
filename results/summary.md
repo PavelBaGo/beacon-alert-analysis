@@ -5,7 +5,7 @@
 - File: `beacon_chain_epochs_2025-01-09_2025-02-08.csv`
 - Epochs after cleaning: 6,742 (epochs 337587 to 344328), from 2025-01-09 21:17 to 2025-02-08 20:19 UTC
 - Complete half-day windows (112 epochs): 60
-- Thresholds: safety {'l1_bound': 66.0, 'min_bound': 95.0, 'cv_bound': 3.0}, liveness {'l1_bound': 50.0, 'min_bound': 88.0, 'cv_bound': 4.5, 'ams_high': 2.0, 'ams_low': 0.8}
+- Thresholds: safety {'l1_bound': 66.66666666666667, 'min_bound': 95.0, 'cv_bound': 3.0}, liveness {'l1_bound': 50.0, 'min_bound': 88.0, 'cv_bound': 4.5, 'ams_high': 2.0, 'ams_low': 0.8}
 
 ## Threshold diagnostics on this dataset
 
